@@ -44,7 +44,7 @@ export default defineConfig(({ mode }: ConfigEnv) => {
         server: {
             proxy: {
                 '/api': {
-                    target: 'https://m1.apifoxmock.com/m1/6208993-5902384-default',
+                    target: 'https://apifoxmock.com/m1/4599451-4249023-default',
                     changeOrigin: true,
                     // rewrite: (path) => path.replace(/^\/api/, ''),
                 },
