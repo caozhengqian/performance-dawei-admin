@@ -1,15 +1,8 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
-import NotFound from '../views/NotFound';
-import NotFound403 from '../views/403';
-import Login from '../views/login';
 import Layout from '../layout';
 import AuthLoader from './AuthLoader';
-import Welcome from '../views/welcome';
 import Dashboard from '../views/dashboard';
-import UserList from '../views/user';
-import Depth from '../views/dept';
-import Menu from '../views/menu';
-import Role from '../views/role';
+
 export const router = [
     {
         id: 'layout',
@@ -18,7 +11,7 @@ export const router = [
         children: [
             {
                 path: '/welcome',
-                element: <Welcome />,
+                lazy: async () => ({ Component: (await import('../views/welcome')).default }),
             },
             {
                 path: '/dashboard',
@@ -26,14 +19,14 @@ export const router = [
             },
             {
                 path: '/userList',
-                element: <UserList />,
+                lazy: async () => ({ Component: (await import('../views/user')).default }),
                 meta: {
                     auth: true,
                 },
             },
             {
                 path: '/deptList',
-                element: <Depth />,
+                lazy: async () => ({ Component: (await import('../views/dept')).default }),
                 meta: {
                     requireAuth: true,
                     auth: true,
@@ -41,17 +34,17 @@ export const router = [
             },
             {
                 path: '/menuList',
-                element: <Menu />,
+                lazy: async () => ({ Component: (await import('../views/menu')).default }),
             },
             {
                 path: '/roleList',
-                element: <Role />,
+                lazy: async () => ({ Component: (await import('../views/role')).default }),
             },
         ],
     },
-    { path: '/', element: <Navigate to="/welcome" /> },
-    { path: '/login', element: <Login /> },
-    { path: '/403', element: <NotFound403 /> },
-    { path: '*', element: <NotFound /> },
+    { path: '/', element: <Navigate to="/dashboard" /> },
+    { path: '/login', lazy: async () => ({ Component: (await import('../views/login')).default }) },
+    { path: '/403', lazy: async () => ({ Component: (await import('../views/403')).default }) },
+    { path: '*', lazy: async () => ({ Component: (await import('../views/NotFound')).default }) },
 ];
 export default createBrowserRouter(router);

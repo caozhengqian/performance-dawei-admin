@@ -27,5 +27,60 @@ export default defineConfig(({ mode }: ConfigEnv) => {
                 open: true,
             }),
         ],
+
+        build: {
+            rollupOptions: {
+                output: {
+                    // 产物目录归类：js 入 js/，css 入 css/，图片入 img/
+                    entryFileNames: 'js/[name]-[hash].js',
+                    chunkFileNames: 'js/[name]-[hash].js',
+                    assetFileNames(assetInfo) {
+                        const name = assetInfo.names[0] || '';
+                        const ext = name.split('.').pop()?.toLowerCase();
+                        if (ext === 'css') {
+                            return 'css/[name]-[hash][extname]';
+                        }
+                        if (['png', 'jpg', 'jpeg', 'gif', 'svg', 'webp', 'ico', 'avif', 'bmp'].includes(ext)) {
+                            return 'img/[name]-[hash][extname]';
+                        }
+                        return 'assets/[name]-[hash][extname]';
+                    },
+                    // 按第三方库拆分 vendor chunk，配合路由懒加载实现按路由分包
+                    manualChunks(id: string) {
+                        if (!id.includes('node_modules')) {
+                            return undefined;
+                        }
+                        // echarts 及其渲染依赖 zrender
+                        if (id.includes('/echarts/') || id.includes('/zrender/')) {
+                            return 'echarts';
+                        }
+                        // antd 生态：antd、@ant-design/*、rc-* 组件、@rc-component/*、dayjs
+                        if (
+                            id.includes('/antd/') ||
+                            id.includes('/@ant-design/') ||
+                            id.includes('/rc-') ||
+                            id.includes('/@rc-component/') ||
+                            id.includes('/dayjs/')
+                        ) {
+                            return 'antd';
+                        }
+                        // react 运行时及其依赖，保证该 chunk 自包含，避免循环依赖
+                        if (
+                            id.includes('/react/') ||
+                            id.includes('/react-dom/') ||
+                            id.includes('/react-is/') ||
+                            id.includes('/scheduler/') ||
+                            id.includes('/object-assign/') ||
+                            id.includes('/loose-envify/') ||
+                            id.includes('/js-tokens/') ||
+                            id.includes('/use-sync-external-store/')
+                        ) {
+                            return 'react';
+                        }
+                        return 'vendor';
+                    },
+                },
+            },
+        },
     };
 });
