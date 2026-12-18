@@ -1,3 +1,8 @@
+## 打包体积对比：
+1. 01安装包体积工具visualizer和inspect
+   dist/index.html                     0.47 kB │ gzip:   0.30 kB
+   dist/assets/index-pqlX3Rfe.css      3.43 kB │ gzip:   1.02 kB
+   dist/assets/index-AGV3wYKR.js   2,623.12 kB │ gzip: 778.30 kB
 ## 安装包体积工具visualizer和inspect
 1. visualizer查看包体积工具
    1. npm 安装` npm i vitrollup-plugin-visualizer --save-dev`
