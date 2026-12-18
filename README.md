@@ -2,6 +2,7 @@
 1. 按src/view拆包
 2. router/index首页dashboard不懒加载,其他路由懒加载,。
 3. 提取react、antd等三方包
+4. 将css和js归类到对应的文件夹中
 
 ## 打包体积对比：
 2. 02-按照路由分包
