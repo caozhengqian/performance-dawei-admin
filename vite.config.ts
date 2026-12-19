@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react-swc';
 import type { ConfigEnv } from 'vite';
 import Inspect from 'vite-plugin-inspect';
 import { visualizer } from 'rollup-plugin-visualizer';
-
+import customPreloadPlugin from 'vite-plugin-custom-preload'
 export default defineConfig(({ mode }: ConfigEnv) => {
     const root = process.cwd();
     const env = loadEnv(mode, root);
@@ -24,6 +24,17 @@ export default defineConfig(({ mode }: ConfigEnv) => {
             react(),
             visualizer({
                 open: true,
+            }),
+            customPreloadPlugin({
+                shouldPreload: (chunk) => {
+                    // 只对 user / role / dept 三个懒加载路由的 chunk 注入 prefetch
+                    if (chunk.type === 'chunk' && ['user', 'role', 'dept'].includes(chunk.name)) {
+                        return true;
+                    }
+                    return false;
+                },
+                rel: 'prefetch', // 指定为 prefetch
+                position: 'head', // 插入到 <head> 中
             }),
         ],
 
