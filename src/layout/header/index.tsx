@@ -1,12 +1,12 @@
-import { MenuUnfoldOutlined, MenuFoldOutlined } from '@ant-design/icons';
-import { Dropdown, Button, Switch } from 'antd';
+import { useState } from 'react';
+import { MenuUnfoldOutlined, MenuFoldOutlined, DownOutlined } from '@ant-design/icons';
+import { Dropdown, Button } from 'antd';
 import storage from '../../utils/storage';
 import type { MenuProps } from 'antd';
 import styles from './index.module.less';
 import { useStore } from '../../store';
-import Breadcrumb from './BreadCrumb';
 export default function NavHeader() {
-    const { collapsed, updateCollapsed, isDark, updateTheme } = useStore();
+    const { collapsed, updateCollapsed } = useStore();
     const items: MenuProps['items'] = [
         {
             key: 'email',
@@ -17,7 +17,6 @@ export default function NavHeader() {
             label: '退出',
         },
     ];
-
     const onClick = ({ key }: { key: string }) => {
         if (key === 'logout') {
             // 退出登录
@@ -27,16 +26,6 @@ export default function NavHeader() {
     };
     const toggleCollapsed = () => {
         updateCollapsed();
-    };
-    const handlerSwitch = (isDark: boolean) => {
-        if (isDark) {
-            document.documentElement.dataset.theme = 'dark';
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.dataset.theme = 'light';
-            document.documentElement.classList.remove('dark');
-        }
-        updateTheme(isDark);
     };
     return (
         <div className={styles.navHeader}>
@@ -51,10 +40,8 @@ export default function NavHeader() {
                         height: 64,
                     }}
                 />
-                <Breadcrumb />
             </div>
             <div className={styles.right}>
-                <Switch checkedChildren="暗黑" unCheckedChildren="默认" checked={isDark} onChange={handlerSwitch} />
                 <Dropdown menu={{ items, onClick }} trigger={['click']}>
                     <span className={styles.nickName}>大伟聊前端</span>
                 </Dropdown>

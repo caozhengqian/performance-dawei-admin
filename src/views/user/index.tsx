@@ -7,7 +7,8 @@ import CreateUser from './CreateUser';
 import { useAntdTable } from 'ahooks';
 import { IUser, IUserSearchParams } from '../../types/api';
 import SearchForm from '../../components/SearchForm';
-import AuthButton from '../../components/AuthButton';
+// import AuthButton from '@/components/AuthButton';
+// import SearchForm from '@/components/SearchForm';
 export default function UserList() {
     const [form] = Form.useForm();
     const [userIds, setUserIds] = useState<number[]>([]);
@@ -178,9 +179,9 @@ export default function UserList() {
                 <div className="header">
                     <div className="title">用户列表</div>
                     <div className="action">
-                        <AuthButton auth="user@create" type="primary" onClick={handleCreate}>
+                        <Button type="primary" onClick={handleCreate}>
                             新增
-                        </AuthButton>
+                        </Button>
                         <Button type="primary" danger onClick={handlePatchConfirm}>
                             批量删除
                         </Button>
