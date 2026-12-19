@@ -40,6 +40,7 @@
     "vite": "^6.0.3",
     "vite-plugin-custom-preload": "^1.0.7",
     "vite-plugin-html": "^3.2.2",
-    "vite-plugin-inspect": "^0.10.3"
+    "vite-plugin-inspect": "^0.10.3",
+    "vite-plugin-static-filehash": "^0.0.8"
   }
 }

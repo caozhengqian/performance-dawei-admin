@@ -4,6 +4,7 @@ import type { ConfigEnv } from 'vite';
 import Inspect from 'vite-plugin-inspect';
 import { visualizer } from 'rollup-plugin-visualizer';
 import customPreloadPlugin from 'vite-plugin-custom-preload'
+import {staticFilehashPlugin} from 'vite-plugin-static-filehash' 
 export default defineConfig(({ mode }: ConfigEnv) => {
     const root = process.cwd();
     const env = loadEnv(mode, root);
@@ -22,6 +23,7 @@ export default defineConfig(({ mode }: ConfigEnv) => {
         plugins: [
             Inspect(),
             react(),
+            staticFilehashPlugin(),
             visualizer({
                 open: true,
             }),
