@@ -3,36 +3,7 @@ import react from '@vitejs/plugin-react-swc';
 import type { ConfigEnv } from 'vite';
 import Inspect from 'vite-plugin-inspect';
 import { visualizer } from 'rollup-plugin-visualizer';
-import path from 'path';
-import fs from 'fs';
-const preloadPaths = ['src/views/user/index.tsx', 'src/views/role/index.tsx', 'src/views/dept/index.tsx'];
-const prefetchUrls: string[] = [];
-function prefetchUrlsPush() {
-    const manifestPath = path.resolve('', 'dist/.vite/manifest.json');
-    if (fs.existsSync(manifestPath)) {
-        const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
-        preloadPaths.forEach((item) => {
-            const itemPath = manifest[item].file;
-            if (itemPath) {
-                prefetchUrls.push('/' + itemPath);
-            }
-        });
-    }
-}
-prefetchUrlsPush();
-export const PrefetchLayzPlugins = (path: string[] = []) => {
-    return {
-        name: 'vite-plugin-prefetch-lazy',
-        transformIndexHtml(html: string) {
-            if (!path.length) return;
-            let prefetchstr = '';
-            path.forEach((item) => {
-                prefetchstr += `<link rel="prefetch" href="${item}" as="script">\n`;
-            });
-            return html.replace('</head>', prefetchstr + '</head>');
-        },
-    };
-};
+
 export default defineConfig(({ mode }: ConfigEnv) => {
     const root = process.cwd();
     const env = loadEnv(mode, root);
@@ -51,7 +22,6 @@ export default defineConfig(({ mode }: ConfigEnv) => {
         plugins: [
             Inspect(),
             react(),
-            PrefetchLayzPlugins(prefetchUrls),
             visualizer({
                 open: true,
             }),
