@@ -1,5 +1,5 @@
-## 03-实现预加载
-1. 安装`vite-plugin-custom-preload`
+## 04-只打包有改动的js
+1. 安装`vite-plugin-static-filehash`
 2. 配置vite.config.ts
 
 ## 打包体积对比：
