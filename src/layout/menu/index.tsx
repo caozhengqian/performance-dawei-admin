@@ -37,7 +37,7 @@ const SiberMenu = () => {
         setCurrentMenu(key);
     };
     return (
-        <div className="bg-[var(--dark-bg-color)] h-screen">
+        <div className="bg-[var(--dark-logo-color)] h-screen">
             <div className="flex items-center text-base bg-[var(--dark-logo-color)] text-white h-[50px] leading-[50px] cursor-pointer">
                 <img src={LogoImg} className="w-8 h-8 mx-4" alt="" />
                 {collapsed ? '' : <span>企业中台</span>}
