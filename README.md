@@ -1,7 +1,25 @@
-## 06-按需引入antd
-1. 查看每一个文件或者全局按需引入
+## 07-css初始化->去重->打包->postcss->压缩
+1. 使用`tailwind V4`一气呵成
+2. css打包体积变大，是因为用了全局样式
 
 ## 打包体积对比：
+1. 07-css初始化->去重->打包->postcss->压缩
+   dist/index.html                            2.00 kB │ gzip:   0.72 kB
+   dist/.vite/manifest.json                   2.99 kB │ gzip:   0.60 kB
+   dist/img/welcome-bg-T5TIki0I.png          33.32 kB
+   dist/assets/es-module-shims-Dfxi4Soa.js   63.87 kB
+   dist/css/index-DGk6cThG.css               12.83 kB │ gzip:   3.36 kB
+   dist/js/roleApi-BPF9Bthg.js                0.35 kB │ gzip:   0.18 kB
+   dist/js/welcome-QENayAJV.js                0.74 kB │ gzip:   0.46 kB
+   dist/js/dept-CkMajFqj.js                   3.76 kB │ gzip:   1.60 kB
+   dist/js/role-Duxa6F7c.js                   4.44 kB │ gzip:   1.84 kB
+   dist/js/menu-Cu2ziGU1.js                   5.02 kB │ gzip:   1.98 kB
+   dist/js/user-DW13p6NL.js                   6.59 kB │ gzip:   2.75 kB
+   dist/js/index-B0pYcGkF.js                 15.96 kB │ gzip:   7.12 kB
+   dist/js/react-rxAj6x69.js                145.84 kB │ gzip:  46.82 kB
+   dist/js/vendor-wjIHFILJ.js               201.96 kB │ gzip:  70.53 kB
+   dist/js/echarts-WN0NU9C5.js              544.87 kB │ gzip: 184.56 kB
+   dist/js/antd-B8Kdq_n8.js                 886.22 kB │ gzip: 278.62 kB
 1. 03-实现预加载
    dist/index.html                  0.94 kB │ gzip:   0.43 kB
    dist/.vite/manifest.json         2.73 kB │ gzip:   0.52 kB
