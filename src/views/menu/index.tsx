@@ -136,8 +136,13 @@ export default function Menu() {
         menuRef.current?.openModal('create');
     };
     return (
-        <div>
-            <Form className="search-form" layout="inline" form={form} initialValues={{ menuState: 1 }}>
+        <div className="space-y-5">
+            <Form
+                className="bg-[var(--dark-bg-color)] p-5! rounded-[5px] text-black"
+                layout="inline"
+                form={form}
+                initialValues={{ menuState: 1 }}
+            >
                 <Form.Item name="menuName" label="菜单名称">
                     <Input placeholder="请输入菜单名称" />
                 </Form.Item>
@@ -148,7 +153,7 @@ export default function Menu() {
                     </Select>
                 </Form.Item>
                 <Form.Item>
-                    <Button type="primary" className="mr10" onClick={getMenuData}>
+                    <Button type="primary" className="mr-2.5" onClick={getMenuData}>
                         查询
                     </Button>
                     <Button type="primary" htmlType="submit" onClick={handleReset}>
@@ -156,10 +161,10 @@ export default function Menu() {
                     </Button>
                 </Form.Item>
             </Form>
-            <div className="wrap-table">
-                <div className="header">
-                    <div className="title">菜单列表</div>
-                    <div className="action">
+            <div className="bg-[var(--dark-bg-color)] rounded-[5px] text-black">
+                <div className="flex justify-between items-center rounded-t-[5px] text-[var(--dark-color)] p-[15px]">
+                    <div>菜单列表</div>
+                    <div className="space-x-[15px]">
                         <Button onClick={handleCreate}>新增</Button>
                     </div>
                 </div>

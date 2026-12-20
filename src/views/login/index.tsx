@@ -1,5 +1,4 @@
 import { Form, Input, Button } from 'antd';
-import styles from './index.module.less';
 import { ILoginParams } from '../../types/api';
 import api from '../../api';
 import storage from '../../utils/storage.ts';
@@ -11,9 +10,9 @@ const Login = () => {
         console.log('Success:', data);
     };
     return (
-        <div className={styles.login}>
-            <div className={styles.loginWrapper}>
-                <div className={styles.title}>系统登陆</div>
+        <div className="h-screen flex bg-white items-center justify-center">
+            <div className="w-[500px]">
+                <div className="text-[32px] text-center mb-[30px]">系统登陆</div>
                 <Form name="basic" initialValues={{ remember: true }} onFinish={onFinish} autoComplete="off">
                     <Form.Item
                         label="Username"

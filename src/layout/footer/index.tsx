@@ -1,18 +1,18 @@
-import stytles from './index.module.less';
-
 const Footer: React.FC = () => {
     return (
-        <footer className={stytles.footer}>
+        <footer className="text-center leading-[30px] text-[#b0aeae] text-sm mt-5">
             <div>
                 <a
+                    className="text-[#b0aeae] hover:text-[#1677ff]"
                     href="https://www.douyin.com/user/MS4wLjABAAAA8QUJd4uIDW7LiACoHAqzoxRNDovw-9dttxAyBb6hIWI"
                     target="_blank"
                     rel="noreferrer"
                 >
                     React19+TS开发通用后台（新课）
                 </a>
-                <span className="gutter">|</span>
+                <span className="mx-2.5">|</span>
                 <a
+                    className="text-[#b0aeae] hover:text-[#1677ff]"
                     href="https://www.douyin.com/user/MS4wLjABAAAA8QUJd4uIDW7LiACoHAqzoxRNDovw-9dttxAyBb6hIWI"
                     target="_blank"
                     rel="noreferrer"

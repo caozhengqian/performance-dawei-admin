@@ -1,5 +1,4 @@
 import ReactDom from 'react-dom/client'
-import './index.css';
 const Message = () => {
     return (
         <div>
@@ -14,7 +13,8 @@ interface Item {
 const res: Item[] = [];
 window.onShow = () => {
     const messageContainer = document.createElement('div');
-    messageContainer.className = 'message';
+    messageContainer.className =
+        'bg-[#0885ff] text-white w-40 h-[30px] fixed left-1/2 -ml-20 border border-[#ccc] text-center leading-[30px] rounded-[5px]';
     messageContainer.style.top = `${res.length * 40}px`;
     document.body.appendChild(messageContainer);
     // 容器如何关联到根节点

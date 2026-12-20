@@ -1,30 +1,15 @@
-html,
-body {
-    margin: 0;
-    padding: 0;
+@import 'tailwindcss';
+
+:root {
+    --dark-bg-color: #fff;
+    --dark-color: #000;
+    --dark-home-bg-color: #f0f2f5;
+    --dark-logo-color: #001529;
 }
-.search-form {
-    background-color: var(--dark-bg-color);
-    padding: 20px;
-    border-radius: 5px;
-    color: #000;
-}
-.wrap-table {
-    background-color: var(--dark-bg-color);
-    border-radius: 5px;
-    color: #000;
-    .header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-radius: 5px 5px 0 0;
-        color: var(--dark-color);
-        padding: 15px;
-        .action button {
-            margin-left: 15px;
-        }
-    }
-}
-.mr10 {
-    margin-right: 10px;
+
+.dark {
+    --dark-bg-color: #141414;
+    --dark-color: #fff;
+    --dark-home-bg-color: #000;
+    --dark-logo-color: #141414;
 }

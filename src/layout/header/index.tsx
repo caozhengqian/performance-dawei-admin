@@ -3,7 +3,6 @@ import { MenuUnfoldOutlined, MenuFoldOutlined, DownOutlined } from '@ant-design/
 import { Dropdown, Button } from 'antd';
 import storage from '../../utils/storage';
 import type { MenuProps } from 'antd';
-import styles from './index.module.less';
 import { useStore } from '../../store';
 export default function NavHeader() {
     const { collapsed, updateCollapsed } = useStore();
@@ -28,8 +27,8 @@ export default function NavHeader() {
         updateCollapsed();
     };
     return (
-        <div className={styles.navHeader}>
-            <div className={styles.left}>
+        <div className="flex justify-between items-center h-[50px] px-5 bg-[var(--dark-bg-color)] text-[var(--dark-color)]">
+            <div className="flex items-center">
                 <Button
                     type="text"
                     icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
@@ -41,9 +40,9 @@ export default function NavHeader() {
                     }}
                 />
             </div>
-            <div className={styles.right}>
+            <div>
                 <Dropdown menu={{ items, onClick }} trigger={['click']}>
-                    <span className={styles.nickName}>大伟聊前端</span>
+                    <span className="cursor-pointer text-[var(--dark-color)]">大伟聊前端</span>
                 </Dropdown>
             </div>
         </div>

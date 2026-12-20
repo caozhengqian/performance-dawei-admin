@@ -152,7 +152,7 @@ export default function UserList() {
         },
     ];
     return (
-        <div className="user-list">
+        <div>
             <SearchForm
                 form={form}
                 initialValues={{ state: 1 }}
@@ -160,7 +160,7 @@ export default function UserList() {
                 reset={search.reset}
                 layout="inline"
             >
-                <Form.Item name="userId" label="用户ID">
+                <Form.Item name="userId" label="用户ID" >
                     <Input placeholder="请输入用户ID" />
                 </Form.Item>
                 <Form.Item name="userName" label="用户名称">
@@ -175,10 +175,10 @@ export default function UserList() {
                     </Select>
                 </Form.Item>
             </SearchForm>
-            <div className="wrap-table">
-                <div className="header">
-                    <div className="title">用户列表</div>
-                    <div className="action">
+            <div className="bg-[var(--dark-bg-color)] rounded-[5px] text-black">
+                <div className="flex justify-between items-center rounded-t-[5px] text-[var(--dark-color)] p-[15px]">
+                    <div>用户列表</div>
+                    <div className="space-x-[15px]">
                         <Button type="primary" onClick={handleCreate}>
                             新增
                         </Button>

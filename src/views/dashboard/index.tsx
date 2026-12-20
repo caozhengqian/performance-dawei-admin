@@ -1,7 +1,6 @@
 import { Descriptions, Card, Button } from 'antd';
 import { useRef, useState, useEffect } from 'react';
 import api from '../../api';
-import styles from './index.module.less';
 import { IReportData } from '../../types/api';
 import { useStore } from '../../store';
 import { formateState } from '../../utils';
@@ -150,9 +149,9 @@ export default function Dashboard() {
     };
 
     return (
-        <div className={styles.dashboard}>
-            <div className={styles.userInfo}>
-                <img src={userInfo.userImg} className={styles.userImg} />
+        <div className="p-5 bg-[var(--dark-bg-color)]">
+            <div className="flex items-center">
+                <img src={userInfo.userImg} className="w-20 h-20 rounded-full mr-[25px]" />
                 <Descriptions title="用户信息">
                     <Descriptions.Item label="用户ID">{userInfo.userId}</Descriptions.Item>
                     <Descriptions.Item label="邮箱">{userInfo.userEmail}</Descriptions.Item>
@@ -162,25 +161,25 @@ export default function Dashboard() {
                     <Descriptions.Item label="部门">{userInfo.deptName}</Descriptions.Item>
                 </Descriptions>
             </div>
-            <div className={styles.report}>
-                <div className={styles.card}>
-                    <div className={styles.title}>提交代码行数</div>
-                    <div className={styles.content}>{report?.codeLine}行</div>
+            <div className="flex">
+                <div className="flex-1 p-2.5 mr-5 rounded-[5px] text-[var(--dark-color)] text-sm bg-[#2f54eb]">
+                    <div className="leading-[1.5] text-center mb-[30px]">提交代码行数</div>
+                    <div className="text-center text-2xl">{report?.codeLine}行</div>
                 </div>
-                <div className={styles.card}>
-                    <div className={styles.title}>工资</div>
-                    <div className={styles.content}>{report?.salary}元</div>
+                <div className="flex-1 p-2.5 mr-5 rounded-[5px] text-[var(--dark-color)] text-sm bg-[#722ed1]">
+                    <div className="leading-[1.5] text-center mb-[30px]">工资</div>
+                    <div className="text-center text-2xl">{report?.salary}元</div>
                 </div>
-                <div className={styles.card}>
-                    <div className={styles.title}>完成需求</div>
-                    <div className={styles.content}>{report?.icafeCount}卡片</div>
+                <div className="flex-1 p-2.5 mr-5 rounded-[5px] text-[var(--dark-color)] text-sm bg-[#52c41a]">
+                    <div className="leading-[1.5] text-center mb-[30px]">完成需求</div>
+                    <div className="text-center text-2xl">{report?.icafeCount}卡片</div>
                 </div>
-                <div className={styles.card}>
-                    <div className={styles.title}>项目数量</div>
-                    <div className={styles.content}>{report?.projectNum}个</div>
+                <div className="flex-1 p-2.5 mr-5 rounded-[5px] text-[var(--dark-color)] text-sm bg-[#f759ab]">
+                    <div className="leading-[1.5] text-center mb-[30px]">项目数量</div>
+                    <div className="text-center text-2xl">{report?.projectNum}个</div>
                 </div>
             </div>
-            <div className={styles.chart}>
+            <div className="mt-[50px]">
                 <Card
                     title="消费流水"
                     extra={
@@ -189,10 +188,10 @@ export default function Dashboard() {
                         </Button>
                     }
                 >
-                    <div ref={lineRef} className={styles.lineChart}></div>
+                    <div ref={lineRef} className="h-[400px]"></div>
                 </Card>
             </div>
-            <div className={styles.chart}>
+            <div className="mt-[50px]">
                 <Card
                     title="程序员top6"
                     extra={
@@ -201,13 +200,13 @@ export default function Dashboard() {
                         </Button>
                     }
                 >
-                    <div className={styles.pieChart}>
-                        <div ref={pieRef1} className={styles.pieItem}></div>
-                        <div ref={pieRef2} className={styles.pieItem}></div>
+                    <div className="flex">
+                        <div ref={pieRef1} className="h-[400px] flex-1"></div>
+                        <div ref={pieRef2} className="h-[400px] flex-1"></div>
                     </div>
                 </Card>
             </div>
-            <div className={styles.chart}>
+            <div className="mt-[50px]">
                 <Card
                     title="技能雷达图"
                     extra={
@@ -216,7 +215,7 @@ export default function Dashboard() {
                         </Button>
                     }
                 >
-                    <div ref={radarRef} className={styles.radarChart}></div>
+                    <div ref={radarRef} className="h-[400px]"></div>
                 </Card>
             </div>
         </div>

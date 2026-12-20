@@ -106,8 +106,8 @@ export default function Role() {
         defaultPageSize: 5,
     });
     return (
-        <div className="role-wrap">
-            <Form form={form} className="search-form" layout="inline">
+        <div className="space-y-5">
+            <Form form={form} className="bg-[var(--dark-bg-color)] p-5! rounded-[5px] text-black" layout="inline">
                 <Form.Item name="roleName" label="角色名称">
                     <Input placeholder="请输入角色名称" />
                 </Form.Item>
@@ -122,10 +122,10 @@ export default function Role() {
                     </Space>
                 </Form.Item>
             </Form>
-            <div className="wrap-table">
-                <div className="header">
-                    <div className="title">角色列表</div>
-                    <div className="action">
+            <div className="bg-[var(--dark-bg-color)] rounded-[5px] text-black">
+                <div className="flex justify-between items-center rounded-t-[5px] text-[var(--dark-color)] p-[15px]">
+                    <div>角色列表</div>
+                    <div className="space-x-[15px]">
                         <Button onClick={handleCreate}>新增</Button>
                     </div>
                 </div>

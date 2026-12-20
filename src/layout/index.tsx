@@ -2,7 +2,6 @@ import { Layout } from 'antd';
 import { Outlet } from 'react-router-dom';
 const { Sider } = Layout;
 import api from '../api/index';
-import styles from './index.module.less';
 import NavHeader from './header';
 import Footer from './footer';
 import SiberMenu from './menu';
@@ -25,8 +24,8 @@ export default function LayoutCon() {
             </Sider>
             <Layout>
                 <NavHeader />
-                <div className={styles.content}>
-                    <div className={styles.wrapper}>
+                <div className="bg-[var(--dark-home-bg-color)] p-5 overflow-auto h-[calc(100vh-90px)]">
+                    <div className="min-h-[calc(100vh-200px)]">
                         <Outlet />
                     </div>
                     <Footer></Footer>

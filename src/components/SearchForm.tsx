@@ -1,7 +1,12 @@
 import { Form, Space, Button } from 'antd';
 export default function SearchForm(props: any) {
     return (
-        <Form className="search-form" form={props.form} initialValues={props.initialValues} layout="inline">
+        <Form
+            className="bg-[var(--dark-bg-color)] p-5! rounded-[5px] text-black"
+            form={props.form}
+            initialValues={props.initialValues}
+            layout="inline"
+        >
             {props.children}
             <Form.Item>
                 <Space>

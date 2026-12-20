@@ -9,8 +9,8 @@ import {
 } from '@ant-design/icons';
 import type { MenuProps } from 'antd';
 import { useStore } from '../../store';
-import styles from './index.module.less';
 import { useNavigate } from 'react-router-dom';
+import LogoImg from "../../assets/logo.png"
 
 type MenuItem = Required<MenuProps>['items'][number];
 
@@ -37,9 +37,9 @@ const SiberMenu = () => {
         setCurrentMenu(key);
     };
     return (
-        <div className={styles.navHeader}>
-            <div className={styles.logo}>
-                <img src="/imgs/logo.png" className={styles.logo} alt="" />
+        <div className="bg-[var(--dark-bg-color)] h-screen">
+            <div className="flex items-center text-base bg-[var(--dark-logo-color)] text-white h-[50px] leading-[50px] cursor-pointer">
+                <img src={LogoImg} className="w-8 h-8 mx-4" alt="" />
                 {collapsed ? '' : <span>企业中台</span>}
             </div>
             <Menu
