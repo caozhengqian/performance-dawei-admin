@@ -67,6 +67,10 @@ export default defineConfig(({ mode }: ConfigEnv) => {
                         if (id.includes('/echarts/') || id.includes('/zrender/')) {
                             return 'echarts';
                         }
+                        // @ant-design/icons 及图标 svg 数据单独分包：体积稳定、更新不频繁，独立缓存
+                        if (id.includes('/@ant-design/icons')) {
+                            return 'icons';
+                        }
                         // antd 生态：antd、@ant-design/*、rc-* 组件、@rc-component/*、dayjs
                         if (
                             id.includes('/antd/') ||

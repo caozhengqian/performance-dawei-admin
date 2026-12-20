@@ -1,6 +1,9 @@
 ## 06-按需引入antd
 1. 查看每一个文件或者全局按需引入
 2. 优化前：dist/js/antd-B8Kdq_n8.js  886.22 kB │ gzip: 278.62 kB
+3. 优化icons，没有变小
+   1. dist/js/icons-D3bvSWEv.js     31.48 kB │ gzip:   9.57 kB
+   2. dist/js/antd-BAVE_HcT.js     855.28 kB │ gzip: 266.52 kB
 ## 打包体积对比：
 1. 03-实现预加载
    dist/index.html                  0.94 kB │ gzip:   0.43 kB
