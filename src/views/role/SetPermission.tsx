@@ -1,5 +1,6 @@
 import { Form, Modal, Tree, message } from 'antd';
-import { useState, RefObject, useImperativeHandle, useEffect } from 'react';
+import { useState, RefObject, useImperativeHandle } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import type { TreeProps, TreeDataNode } from 'antd';
 import { IMenu, IPermission, IRole } from '../../types/api';
 import api from '../../api';
@@ -10,19 +11,15 @@ interface IProps {
 }
 export default function CreateRole(props: IProps) {
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [menuList, setMenuList] = useState<IMenu[]>([]);
     const [checkedKeys, setCheckKeys] = useState<string[]>([]);
     const [permission, setPermission] = useState<IPermission>();
     const [roleInfo, setRoleInfo] = useState<IRole>();
     const [form] = Form.useForm();
-    // 初始化数据
-    useEffect(() => {
-        getMenuList();
-    }, []);
-    const getMenuList = async () => {
-        const data = await api.getMenuList();
-        setMenuList(data);
-    };
+    // 菜单树（权限树）
+    const { data: menuList = [] } = useQuery({
+        queryKey: ['menuTree'],
+        queryFn: () => api.getMenuList(),
+    });
     const handleOk = async () => {
         if (permission) {
             await roleApi.updatePermission(permission);

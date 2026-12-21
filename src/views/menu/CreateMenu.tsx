@@ -1,6 +1,7 @@
 import { Form, Modal, Input, Select, TreeSelect, message, Radio, InputNumber } from 'antd';
 import { useState, RefObject, useImperativeHandle } from 'react';
 import { InfoCircleOutlined } from '@ant-design/icons';
+import { useQuery } from '@tanstack/react-query';
 import { IMenu } from '../../types/api';
 import api from '../../api';
 interface IProps {
@@ -9,14 +10,13 @@ interface IProps {
 }
 export default function CreateDept(props: IProps) {
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [menuList, setMenuList] = useState<IMenu[]>();
     const [action, setAction] = useState<string>('create');
     const [form] = Form.useForm();
-    // 获取菜单列表
-    const getMenuData = async () => {
-        const data = await api.getMenuList();
-        setMenuList(data);
-    };
+    // 菜单树（上级菜单下拉）
+    const { data: menuList = [] } = useQuery({
+        queryKey: ['menuTree'],
+        queryFn: () => api.getMenuList(),
+    });
     const handleOk = async () => {
         const valid = await form.validateFields();
         if (!valid) return;
@@ -37,7 +37,6 @@ export default function CreateDept(props: IProps) {
     };
     const openModal = (type: string, data?: IMenu | { parentId: string }) => {
         setAction(type);
-        getMenuData();
         setIsModalOpen(true);
         if (data) {
             form.setFieldsValue(data);

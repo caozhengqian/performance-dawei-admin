@@ -1,12 +1,13 @@
 import { RefObject } from 'react';
 import { Modal, Form, Input, Select, Upload, TreeSelect, message } from 'antd';
 import { LoadingOutlined, PlusOutlined } from '@ant-design/icons';
-import { useEffect, useImperativeHandle, useState } from 'react';
+import { useImperativeHandle, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import type { UploadChangeParam } from 'antd/es/upload';
 import type { RcFile, UploadFile, UploadProps } from 'antd/es/upload/interface';
 import api from '../../api';
 import roleApi from '../../api/roleApi';
-import { IDept, IRole, IUser } from '../../types/api';
+import { IUser } from '../../types/api';
 interface IProps {
     mref: RefObject<{ openModal: (type: string, data?: IUser) => void }>;
     update: () => void;
@@ -17,24 +18,17 @@ const CreateUser = (props: IProps) => {
     const [action, setAction] = useState<string>('create');
     const [img, setImg] = useState('');
     const [loading, setLoading] = useState(false);
-    const [deptList, setDeptList] = useState<IDept[]>([]);
-    const [roleList, setRoleList] = useState<IRole[]>([]);
-    useEffect(() => {
-        getDeptList();
-        getRoleList();
-    }, []);
 
-    // 获取部门列表
-    const getDeptList = async () => {
-        const list = await api.getDeptList();
-        setDeptList(list);
-    };
-
-    // 获取角色列表
-    const getRoleList = async () => {
-        const list = await roleApi.getAllRoleList();
-        setRoleList(list);
-    };
+    // 部门树
+    const { data: deptList = [] } = useQuery({
+        queryKey: ['deptTree'],
+        queryFn: () => api.getDeptList(),
+    });
+    // 角色列表
+    const { data: roleList = [] } = useQuery({
+        queryKey: ['allRoleList'],
+        queryFn: () => roleApi.getAllRoleList(),
+    });
 
     // 暴露子组件open方法
     useImperativeHandle(props.mref, () => {

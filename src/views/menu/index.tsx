@@ -1,8 +1,8 @@
 import { Button, Table, Space, Form, Input, Modal, Select } from 'antd';
-import { useState, useRef } from 'react';
+import { useRef } from 'react';
 import type { TableColumnsType } from 'antd';
 import api from '../../api';
-import { useEffect } from 'react';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { IMenu } from '../../types/api';
 import { formatDateToChinese } from '../../utils';
 import CreateDept from './CreateMenu';
@@ -10,19 +10,22 @@ export default function Menu() {
     const menuRef = useRef<{
         openModal: (type: string, data?: IMenu | { parentId: string }) => void;
     }>(null);
-    const [data, setData] = useState<IMenu[]>([]);
-    const [loading, setLoading] = useState(false); // // 用来控制加载状态
     const [form] = Form.useForm();
-    useEffect(() => {
-        getMenuData();
-    }, []);
-    // 获取菜单列表
-    const getMenuData = async () => {
-        setLoading(true);
-        const data = await api.getMenuList(form.getFieldsValue());
-        setData(data);
-        setLoading(false);
-    };
+    const queryClient = useQueryClient();
+
+    // 菜单列表（2 分钟缓存）
+    const { data = [], isFetching } = useQuery({
+        queryKey: ['menuList'],
+        queryFn: () => api.getMenuList(form.getFieldsValue()),
+    });
+
+    // 删除菜单
+    const deleteMutation = useMutation({
+        mutationFn: (id: string) => api.deleteDept({ _id: id }),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['menuList'] });
+        },
+    });
     const columns: TableColumnsType<IMenu> = [
         {
             title: '菜单名称',
@@ -124,13 +127,15 @@ export default function Menu() {
             },
         });
     };
-    const handleDelOk = async (id: string) => {
-        await api.deleteDept({ _id: id });
-        getMenuData();
+    const handleDelOk = (id: string) => {
+        deleteMutation.mutate(id);
     };
     const handleReset = () => {
         form.resetFields();
-        getMenuData();
+        queryClient.invalidateQueries({ queryKey: ['menuList'] });
+    };
+    const handleSearch = () => {
+        queryClient.invalidateQueries({ queryKey: ['menuList'] });
     };
     const handleCreate = () => {
         menuRef.current?.openModal('create');
@@ -153,7 +158,7 @@ export default function Menu() {
                     </Select>
                 </Form.Item>
                 <Form.Item>
-                    <Button type="primary" className="mr-2.5" onClick={getMenuData}>
+                    <Button type="primary" className="mr-2.5" onClick={handleSearch}>
                         查询
                     </Button>
                     <Button type="primary" htmlType="submit" onClick={handleReset}>
@@ -168,9 +173,9 @@ export default function Menu() {
                         <Button onClick={handleCreate}>新增</Button>
                     </div>
                 </div>
-                <Table bordered rowKey="_id" columns={columns} dataSource={data} loading={loading} pagination={false} />
+                <Table bordered rowKey="_id" columns={columns} dataSource={data} loading={isFetching} pagination={false} />
             </div>
-            <CreateDept mref={menuRef} update={getMenuData} />
+            <CreateDept mref={menuRef} update={handleSearch} />
         </div>
     );
 }

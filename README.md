@@ -1,5 +1,6 @@
-## 10-本地数据库indexdb
-1. ` npm install dexie dexie-react-hooks`
+## 11-接口数据缓存TanStack-Query
+1. `npm i @tanstack/react-query`
+2. 开发工具`npm install -D @tanstack/react-query-devtools`
 
 ## 打包体积对比：
 1. 10-本地数据库indexdb

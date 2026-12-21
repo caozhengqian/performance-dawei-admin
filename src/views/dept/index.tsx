@@ -1,8 +1,8 @@
 import { Button, Table, Space, Form, Input, Modal } from 'antd';
-import { useState, useRef } from 'react';
+import { useRef } from 'react';
 import type { TableColumnsType } from 'antd';
 import api from '../../api';
-import { useEffect } from 'react';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { IDept } from '../../types/api';
 import { formatDateToChinese } from '../../utils';
 import CreateDept from './CreateDept';
@@ -10,19 +10,23 @@ export default function Depth() {
     const deptRef = useRef<{
         openModal: (type: string, data?: IDept | { parentId: string }) => void;
     }>(null);
-    const [data, setData] = useState<IDept[]>([]);
-    const [loading, setLoading] = useState(false); // // 用来控制加载状态
     const [form] = Form.useForm();
-    useEffect(() => {
-        getDepthData();
-    }, []);
-    // 获取部门列表
-    const getDepthData = async () => {
-        setLoading(true);
-        const data = await api.getDeptList(form.getFieldsValue());
-        setData(data);
-        setLoading(false);
-    };
+    const queryClient = useQueryClient();
+
+    // 部门列表（2 分钟缓存）
+    const { data = [], isFetching } = useQuery({
+        queryKey: ['deptList'],
+        queryFn: () => api.getDeptList(form.getFieldsValue()),
+    });
+
+    // 删除部门
+    const deleteMutation = useMutation({
+        mutationFn: (id: string) => api.deleteDept({ _id: id }),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['deptList'] });
+        },
+    });
+
     const columns: TableColumnsType<IDept> = [
         {
             title: '部门名称',
@@ -107,13 +111,15 @@ export default function Depth() {
             },
         });
     };
-    const handleDelOk = async (id: string) => {
-        await api.deleteDept({ _id: id });
-        getDepthData();
+    const handleDelOk = (id: string) => {
+        deleteMutation.mutate(id);
     };
     const handleReset = () => {
         form.resetFields();
-        getDepthData();
+        queryClient.invalidateQueries({ queryKey: ['deptList'] });
+    };
+    const handleSearch = () => {
+        queryClient.invalidateQueries({ queryKey: ['deptList'] });
     };
     const handleCreate = () => {
         console.log('新增');
@@ -126,7 +132,7 @@ export default function Depth() {
                     <Input placeholder="请输入部门名称" />
                 </Form.Item>
                 <Form.Item>
-                    <Button type="primary" className="mr-2.5" onClick={getDepthData}>
+                    <Button type="primary" className="mr-2.5" onClick={handleSearch}>
                         查询
                     </Button>
                     <Button type="primary" htmlType="submit" onClick={handleReset}>
@@ -141,9 +147,9 @@ export default function Depth() {
                         <Button onClick={handleCreate}>新增</Button>
                     </div>
                 </div>
-                <Table rowKey="_id" columns={columns} dataSource={data} loading={loading} />
+                <Table rowKey="_id" columns={columns} dataSource={data} loading={isFetching} />
             </div>
-            <CreateDept mref={deptRef} update={getDepthData} />
+            <CreateDept mref={deptRef} update={handleSearch} />
         </div>
     );
 }

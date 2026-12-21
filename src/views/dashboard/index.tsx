@@ -1,8 +1,7 @@
 import { Descriptions, Card, Button } from 'antd';
-import { useState, useEffect, lazy, Suspense } from 'react';
+import { lazy, Suspense, useMemo } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import api from '../../api';
-import { getCachedData } from '../../db';
-import { IReportData } from '../../types/api';
 import { useStore } from '../../store';
 import { formateState } from '../../utils';
 
@@ -14,29 +13,38 @@ const chartFallback = <div className="h-[400px] flex items-center justify-center
 export default function Dashboard() {
     const userInfo = useStore((state) => state.userInfo);
 
-    const [lineOption, setLineOption] = useState<any>();
-    const [pieOption1, setPieOption1] = useState<any>();
-    const [pieOption2, setPieOption2] = useState<any>();
-    const [radarOption, setRadarOption] = useState<any>();
-    const [report, setReport] = useState<IReportData>();
-    useEffect(() => {
-        getReportData();
-    }, []);
-    useEffect(() => {
-        getLineChart();
-        getPieChart1();
-        getPieChart2();
-        getRadarData();
-    }, []);
-    // 获取数据统计
-    const getReportData = async () => {
-        const data = await api.getReportData();
-        setReport(data);
-    };
-    // 获取折线图
-    const getLineChart = async (force = false) => {
-        const data = await getCachedData('lineData', () => api.getLineData(), force);
-        setLineOption({
+    // 数据统计卡片
+    const { data: report } = useQuery({
+        queryKey: ['reportData'],
+        queryFn: () => api.getReportData(),
+    });
+
+    // 折线图
+    const { data: lineData, refetch: refetchLine } = useQuery({
+        queryKey: ['lineData'],
+        queryFn: () => api.getLineData(),
+    });
+
+    // 饼图
+    const { data: pieCityData, refetch: refetchPieCity } = useQuery({
+        queryKey: ['pieCityData'],
+        queryFn: () => api.getPieCityData(),
+    });
+    const { data: pieAgeData, refetch: refetchPieAge } = useQuery({
+        queryKey: ['pieAgeData'],
+        queryFn: () => api.getPieAgeData(),
+    });
+
+    // 雷达图
+    const { data: radarData, refetch: refetchRadar } = useQuery({
+        queryKey: ['radarData'],
+        queryFn: () => api.getRadarData(),
+    });
+
+    // 由原始数据派生 echarts option
+    const lineOption = useMemo(() => {
+        if (!lineData) return undefined;
+        return {
             tooltip: {
                 trigger: 'axis',
             },
@@ -49,7 +57,7 @@ export default function Dashboard() {
                 bottom: 20,
             },
             xAxis: {
-                data: data.label,
+                data: lineData.label,
             },
             yAxis: {
                 type: 'value',
@@ -57,21 +65,21 @@ export default function Dashboard() {
             series: [
                 {
                     name: '订单',
-                    data: data.order,
+                    data: lineData.order,
                     type: 'line',
                 },
                 {
                     name: '流水',
-                    data: data.money,
+                    data: lineData.money,
                     type: 'line',
                 },
             ],
-        });
-    };
-    // 获取饼图
-    const getPieChart1 = async (force = false) => {
-        const data = await getCachedData('pieCityData', () => api.getPieCityData(), force);
-        setPieOption1({
+        };
+    }, [lineData]);
+
+    const pieOption1 = useMemo(() => {
+        if (!pieCityData) return undefined;
+        return {
             title: {
                 text: '前端top分布',
                 left: 'center',
@@ -88,14 +96,15 @@ export default function Dashboard() {
                     name: '城市分布',
                     type: 'pie',
                     radius: '50%',
-                    data,
+                    data: pieCityData,
                 },
             ],
-        });
-    };
-    const getPieChart2 = async (force = false) => {
-        const data = await getCachedData('pieAgeData', () => api.getPieAgeData(), force);
-        setPieOption2({
+        };
+    }, [pieCityData]);
+
+    const pieOption2 = useMemo(() => {
+        if (!pieAgeData) return undefined;
+        return {
             title: {
                 text: '后端top分布',
                 left: 'center',
@@ -113,41 +122,41 @@ export default function Dashboard() {
                     type: 'pie',
                     radius: [50, 180],
                     roseType: 'area',
-                    data,
+                    data: pieAgeData,
                 },
             ],
-        });
-    };
-    // 获取雷达图
-    const getRadarData = async (force = false) => {
-        const data = await getCachedData('radarData', () => api.getRadarData(), force);
-        setRadarOption({
+        };
+    }, [pieAgeData]);
+
+    const radarOption = useMemo(() => {
+        if (!radarData) return undefined;
+        return {
             legend: {
                 data: ['程序员技术分析模型'],
             },
             radar: {
-                indicator: data.indicator,
+                indicator: radarData.indicator,
             },
             series: [
                 {
                     name: '模型诊断',
                     type: 'radar',
-                    data: data.data,
+                    data: radarData.data,
                 },
             ],
-        });
-    };
+        };
+    }, [radarData]);
+
     // 按钮的刷新（强制重新请求接口）
     const renderLineChart = () => {
-        getLineChart(true);
+        refetchLine();
     };
-
     const renderPieChart = () => {
-        getPieChart1(true);
-        getPieChart2(true);
+        refetchPieCity();
+        refetchPieAge();
     };
     const renderRadarChart = () => {
-        getRadarData(true);
+        refetchRadar();
     };
 
     return (

@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
 import { Form, Modal, Input, Select, TreeSelect, message } from 'antd';
 import { useState, RefObject, useImperativeHandle } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { IDept, IUser } from '../../types/api';
 import api from '../../api';
 interface IProps {
@@ -9,22 +9,20 @@ interface IProps {
 }
 export default function CreateDept(props: IProps) {
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [deptList, setDeptList] = useState<IDept[]>();
-    const [userList, setUserList] = useState<IUser[]>();
     const [action, setAction] = useState<string>('create');
     const [form] = Form.useForm();
-    useEffect(() => {
-        getAllUserList();
-    }, []);
-    // 获取部门列表
-    const getDepthData = async () => {
-        const data = await api.getDeptList();
-        setDeptList(data);
-    };
-    const getAllUserList = async () => {
-        const data = await api.getAllUserList();
-        setUserList(data);
-    };
+
+    // 部门树（上级部门下拉）
+    const { data: deptList = [] } = useQuery({
+        queryKey: ['deptTree'],
+        queryFn: () => api.getDeptList(),
+    });
+    // 用户列表（负责人下拉）
+    const { data: userList = [] } = useQuery({
+        queryKey: ['allUserList'],
+        queryFn: () => api.getAllUserList(),
+    });
+
     const handleOk = async () => {
         const valid = await form.validateFields();
         if (!valid) return;
@@ -46,7 +44,6 @@ export default function CreateDept(props: IProps) {
     const openModal = (type: string, data?: IDept | { parentId: string }) => {
         setAction(type);
         setIsModalOpen(true);
-        getDepthData();
         if (data) {
             form.setFieldsValue(data);
         }
