@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react-swc';
 import tailwindcss from '@tailwindcss/vite';
 import type { ConfigEnv } from 'vite';
 import Inspect from 'vite-plugin-inspect';
+import { VitePWA } from 'vite-plugin-pwa';
 import { visualizer } from 'rollup-plugin-visualizer';
 import customPreloadPlugin from 'vite-plugin-custom-preload'
 import {staticFilehashPlugin} from 'vite-plugin-static-filehash' 
@@ -25,6 +26,30 @@ export default defineConfig(({ mode }: ConfigEnv) => {
             tailwindcss(),
             Inspect(),
             react(),
+            VitePWA({
+                registerType: 'autoUpdate',
+                injectRegister: 'auto',
+                includeManifestIcons: false,
+                manifest: {
+                    name: 'Performance Dawei Admin',
+                    short_name: 'Dawei Admin',
+                    description: '企业中台通用后台管理系统',
+                    theme_color: '#1677ff',
+                    background_color: '#ffffff',
+                    display: 'standalone',
+                    icons: [
+                        {
+                            src: 'favicon.svg',
+                            sizes: 'any',
+                            type: 'image/svg+xml',
+                        },
+                    ],
+                },
+                workbox: {
+                    // 只预缓存 antd chunk，其它包（react / vendor / echarts / index 等）不缓存
+                    globPatterns: ['js/antd-*.js'],
+                },
+            }),
             staticFilehashPlugin(),
             visualizer({
                 open: true,
