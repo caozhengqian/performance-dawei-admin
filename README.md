@@ -1,6 +1,6 @@
-## 07-css初始化->去重->打包->postcss->压缩
-1. 使用`tailwind V4`一气呵成
-2. css打包体积变大，是因为用了全局样式
+## 09-本地缓存service-worker
+1. 使用`vite-plugin-pwa`
+2. 配置vite.config
 
 ## 打包体积对比：
 1. 09-本地缓存service-worker
