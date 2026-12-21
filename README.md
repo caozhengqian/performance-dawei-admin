@@ -1,6 +1,5 @@
-## 07-css初始化->去重->打包->postcss->压缩
-1. 使用`tailwind V4`一气呵成
-2. css打包体积变大，是因为用了全局样式
+## 08-大组件SUS+lazy
+1. 使用sus+lazy将echarts等大组件
 
 ## 打包体积对比：
 1. 07-css初始化->去重->打包->postcss->压缩
