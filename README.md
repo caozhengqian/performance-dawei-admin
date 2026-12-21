@@ -1,9 +1,28 @@
-## 07-css初始化->去重->打包->postcss->压缩
-1. 使用`tailwind V4`一气呵成
-2. css打包体积变大，是因为用了全局样式
+## 10-本地数据库indexdb
+1. ` npm install dexie dexie-react-hooks`
 
 ## 打包体积对比：
-1. 09-本地缓存service-worker
+1. 10-本地数据库indexdb
+   dist/registerSW.js                         0.13 kB
+   dist/manifest.webmanifest                  0.30 kB
+   dist/index.html                            2.12 kB │ gzip:   0.78 kB
+   dist/.vite/manifest.json                   3.13 kB │ gzip:   0.63 kB
+   dist/img/welcome-bg-T5TIki0I.png          33.32 kB
+   dist/assets/es-module-shims-Dfxi4Soa.js   63.87 kB
+   dist/css/index-D73foJI9.css               12.92 kB │ gzip:   3.40 kB
+   dist/js/roleApi-BPF9Bthg.js                0.35 kB │ gzip:   0.18 kB
+   dist/js/Chart-BlEwUniH.js                  0.46 kB │ gzip:   0.29 kB
+   dist/js/welcome-QENayAJV.js                0.74 kB │ gzip:   0.46 kB
+   dist/js/dept-CZGXHkHr.js                   3.73 kB │ gzip:   1.58 kB
+   dist/js/role-hfLKcRTR.js                   4.41 kB │ gzip:   1.82 kB
+   dist/js/menu-DD8yV5iR.js                   4.99 kB │ gzip:   1.96 kB
+   dist/js/user-DsVz4DV9.js                   6.56 kB │ gzip:   2.72 kB
+   dist/js/index-C8IeTLBV.js                 16.54 kB │ gzip:   7.32 kB
+   dist/js/react-rxAj6x69.js                145.84 kB │ gzip:  46.82 kB
+   dist/js/vendor-BCnSKEUm.js               303.80 kB │ gzip: 103.76 kB
+   dist/js/echarts-WN0NU9C5.js              544.87 kB │ gzip: 184.56 kB
+   dist/js/antd-B8Kdq_n8.js                 886.22 kB │ gzip: 278.62 kB
+2. 09-本地缓存service-worker
    dist/registerSW.js                         0.13 kB
    dist/manifest.webmanifest                  0.30 kB
    dist/index.html                            2.12 kB │ gzip:   0.78 kB
@@ -23,7 +42,7 @@
    dist/js/vendor-wjIHFILJ.js               201.96 kB │ gzip:  70.53 kB
    dist/js/echarts-WN0NU9C5.js              544.87 kB │ gzip: 184.56 kB
    dist/js/antd-B8Kdq_n8.js                 886.22 kB │ gzip: 278.62 kB
-1. 07-css初始化->去重->打包->postcss->压缩
+3. 07-css初始化->去重->打包->postcss->压缩
    dist/index.html                            2.00 kB │ gzip:   0.72 kB
    dist/.vite/manifest.json                   2.99 kB │ gzip:   0.60 kB
    dist/img/welcome-bg-T5TIki0I.png          33.32 kB
@@ -40,7 +59,7 @@
    dist/js/vendor-wjIHFILJ.js               201.96 kB │ gzip:  70.53 kB
    dist/js/echarts-WN0NU9C5.js              544.87 kB │ gzip: 184.56 kB
    dist/js/antd-B8Kdq_n8.js                 886.22 kB │ gzip: 278.62 kB
-2. 03-实现预加载
+4. 03-实现预加载
    dist/index.html                  0.94 kB │ gzip:   0.43 kB
    dist/.vite/manifest.json         2.73 kB │ gzip:   0.52 kB
    dist/css/welcome-BxuPrnlb.css    0.65 kB │ gzip:   0.32 kB
@@ -56,7 +75,7 @@
    dist/js/vendor-0RC_aeMt.js     201.99 kB │ gzip:  70.55 kB
    dist/js/echarts-WN0NU9C5.js    544.87 kB │ gzip: 184.56 kB
    dist/js/antd-vExCRLac.js       886.25 kB │ gzip: 278.64 kB
-3. 02-按照路由分包
+5. 02-按照路由分包
    dist/index.html                    0.75 kB │ gzip:   0.37 kB
    dist/css/login-CjtZNUeU.css        0.24 kB │ gzip:   0.18 kB
    dist/css/welcome-BxuPrnlb.css      0.65 kB │ gzip:   0.32 kB
@@ -75,7 +94,7 @@
    dist/js/vendor-e6ZvvPNv.js       201.83 kB │ gzip:  70.46 kB
    dist/js/echarts-Cnm-8j6J.js      544.87 kB │ gzip: 184.56 kB
    dist/js/antd-CZDY0xb1.js       1,686.08 kB │ gzip: 462.19 kB
-4. 01-安装包体积工具visualizer和inspect
+6. 01-安装包体积工具visualizer和inspect
    dist/index.html                     0.47 kB │ gzip:   0.30 kB
    dist/assets/index-pqlX3Rfe.css      3.43 kB │ gzip:   1.02 kB
    dist/assets/index-AGV3wYKR.js   2,623.12 kB │ gzip: 778.30 kB

@@ -23,7 +23,7 @@ export default function Dashboard() {
         getReportData();
     }, []);
     useEffect(() => {
-        renderLineChart();
+        getLineChart();
         getPieChart1();
         getPieChart2();
         getRadarData();
