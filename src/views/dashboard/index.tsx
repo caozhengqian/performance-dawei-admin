@@ -1,6 +1,7 @@
 import { Descriptions, Card, Button } from 'antd';
 import { useState, useEffect, lazy, Suspense } from 'react';
 import api from '../../api';
+import { getCachedData } from '../../db';
 import { IReportData } from '../../types/api';
 import { useStore } from '../../store';
 import { formateState } from '../../utils';
@@ -33,8 +34,8 @@ export default function Dashboard() {
         setReport(data);
     };
     // 获取折线图
-    const getLineChart = async () => {
-        const data = await api.getLineData();
+    const getLineChart = async (force = false) => {
+        const data = await getCachedData('lineData', () => api.getLineData(), force);
         setLineOption({
             tooltip: {
                 trigger: 'axis',
@@ -68,8 +69,8 @@ export default function Dashboard() {
         });
     };
     // 获取饼图
-    const getPieChart1 = async () => {
-        const data = await api.getPieCityData();
+    const getPieChart1 = async (force = false) => {
+        const data = await getCachedData('pieCityData', () => api.getPieCityData(), force);
         setPieOption1({
             title: {
                 text: '前端top分布',
@@ -92,8 +93,8 @@ export default function Dashboard() {
             ],
         });
     };
-    const getPieChart2 = async () => {
-        const data = await api.getPieAgeData();
+    const getPieChart2 = async (force = false) => {
+        const data = await getCachedData('pieAgeData', () => api.getPieAgeData(), force);
         setPieOption2({
             title: {
                 text: '后端top分布',
@@ -118,8 +119,8 @@ export default function Dashboard() {
         });
     };
     // 获取雷达图
-    const getRadarData = async () => {
-        const data = await api.getRadarData();
+    const getRadarData = async (force = false) => {
+        const data = await getCachedData('radarData', () => api.getRadarData(), force);
         setRadarOption({
             legend: {
                 data: ['程序员技术分析模型'],
@@ -136,17 +137,17 @@ export default function Dashboard() {
             ],
         });
     };
-    // 按钮的刷新
+    // 按钮的刷新（强制重新请求接口）
     const renderLineChart = () => {
-        getLineChart();
+        getLineChart(true);
     };
 
     const renderPieChart = () => {
-        getPieChart1();
-        getPieChart2();
+        getPieChart1(true);
+        getPieChart2(true);
     };
     const renderRadarChart = () => {
-        renderLineChart();
+        getRadarData(true);
     };
 
     return (
