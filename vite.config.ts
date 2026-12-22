@@ -6,7 +6,8 @@ import Inspect from 'vite-plugin-inspect';
 import { VitePWA } from 'vite-plugin-pwa';
 import { visualizer } from 'rollup-plugin-visualizer';
 import customPreloadPlugin from 'vite-plugin-custom-preload'
-import {staticFilehashPlugin} from 'vite-plugin-static-filehash' 
+import {staticFilehashPlugin} from 'vite-plugin-static-filehash'
+import viteCompression from 'vite-plugin-compression'
 export default defineConfig(({ mode }: ConfigEnv) => {
     const root = process.cwd();
     const env = loadEnv(mode, root);
@@ -64,6 +65,17 @@ export default defineConfig(({ mode }: ConfigEnv) => {
                 },
                 rel: 'prefetch', // 指定为 prefetch
                 position: 'head', // 插入到 <head> 中
+            }),
+            viteCompression({
+                // 使用 brotli 压缩，产物后缀 .br
+                algorithm: 'brotliCompress',
+                ext: '.br',
+                // 只压缩 js 文件
+                filter: /\.(js)$/i,
+                // 超过 10KB 才压缩，避免小文件压缩反而更大
+                threshold: 10240,
+                // 压缩完成保留原始文件（默认即 true），由 nginx/服务器按需返回 .br
+                deleteOriginFile: false,
             }),
         ],
 
