@@ -81,7 +81,6 @@ export default defineConfig(({ mode }: ConfigEnv) => {
 
         build: {
             manifest: true,
-            sourcemap:true,
             rollupOptions: {
                 output: {
                     // 产物目录归类：js 入 js/，css 入 css/，图片入 img/
