@@ -13,7 +13,7 @@ export default defineConfig(({ mode }: ConfigEnv) => {
     const env = loadEnv(mode, root);
     console.log(env);
     return {
-        base:'./',
+        // base:'./',
         server: {
             proxy: {
                 '/api': {
