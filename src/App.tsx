@@ -3,10 +3,10 @@ import { ConfigProvider, theme } from 'antd';
 import router from './router';
 import { useStore } from './store';
 function App() {
-    let testNum = null;
-    if(testNum.length>1){
-        console.log('testNum大于1');
-    }
+    // let testNum = null;
+    // if(testNum.length>1){
+    //     console.log('testNum大于1');
+    // }
     const isDark = useStore((state) => state.isDark);
     return (
         <ConfigProvider
