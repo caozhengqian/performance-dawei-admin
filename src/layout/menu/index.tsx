@@ -5,6 +5,7 @@ import {
     SolutionOutlined,
     MailOutlined,
     UsergroupDeleteOutlined,
+    SafetyCertificateFilled,
     HomeOutlined,
 } from '@ant-design/icons';
 import type { MenuProps } from 'antd';
@@ -25,6 +26,7 @@ const items: MenuItem[] = [
             { key: '/menuList', label: '菜单管理', icon: <MailOutlined /> },
             { key: '/roleList', label: '角色管理', icon: <SolutionOutlined /> },
             { key: '/deptList', label: '部门管理', icon: <LaptopOutlined /> },
+            { key: '/source', label: '错误回溯', icon: <SafetyCertificateFilled /> },
         ],
     },
 ];
