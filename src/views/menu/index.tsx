@@ -132,6 +132,15 @@ export default function Menu() {
         form.resetFields();
         getMenuData();
     };
+    const handleTypeError = () => {
+        throw new TypeError('手动触发的 TypeError');
+    };
+    const handleReferenceError = () => {
+        throw new ReferenceError('手动触发的 ReferenceError');
+    };
+    const handleSyntaxError = () => {
+        throw new SyntaxError('手动触发的 SyntaxError');
+    };
     const handleCreate = () => {
         menuRef.current?.openModal('create');
     };
@@ -158,6 +167,15 @@ export default function Menu() {
                     </Button>
                     <Button type="primary" htmlType="submit" onClick={handleReset}>
                         重置
+                    </Button>
+                    <Button danger className="ml-2.5" onClick={handleTypeError}>
+                        TypeError
+                    </Button>
+                    <Button danger className="ml-2.5" onClick={handleReferenceError}>
+                        ReferenceError
+                    </Button>
+                    <Button danger className="ml-2.5" onClick={handleSyntaxError}>
+                        SyntaxError
                     </Button>
                 </Form.Item>
             </Form>
