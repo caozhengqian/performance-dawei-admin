@@ -1,6 +1,7 @@
 ## 13-sourcemap
 1. 格式化error包` npm install error-stack-parser`
 2. sourceMap工具包`npm i source-map-js`
+3. /utils/source.ts使用sourcemap包处理报错对应的文件
 
 ## 打包体积对比：
 1. 10-本地数据库indexdb
