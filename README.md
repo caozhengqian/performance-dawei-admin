@@ -1,7 +1,8 @@
-## 13-sourcemap
-1. 格式化error包` npm install error-stack-parser`
-2. sourceMap工具包`npm i source-map-js`
-3. /utils/source.ts使用sourcemap包处理报错对应的文件
+## 14-rrweb错误回放视频
+1. 类型包`npm i @rrweb/types`
+2. rrweb包`npm i rrweb`
+3. 播放包`npm i rrweb-player`
+4. /utils/source.ts使用sourcemap包处理报错对应的文件
 ## 故意制造错误
 1. menu/index.tsx中增加三个按钮
 
