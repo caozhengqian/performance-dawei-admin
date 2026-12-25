@@ -1,12 +1,14 @@
 import { create } from 'zustand';
 import { IUser } from '../types/api';
 import type { StackFrame } from 'error-stack-parser';
+import type { eventWithTime } from '@rrweb/types';
 
 export interface ErrorStack {
     stackFormat: StackFrame[];
     message: string;
     name: string;
     stack: string;
+    rrwebEvents: eventWithTime[];
 }
 
 export const useStore = create<{

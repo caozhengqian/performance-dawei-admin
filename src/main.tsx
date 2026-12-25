@@ -4,6 +4,11 @@ import App from './App';
 // import './components/Message/index.tsx';
 import ErrorStackParser  from "error-stack-parser"
 import { useStore } from './store';
+import { startRecording, getReplayEvents } from './utils/record';
+
+// 页面加载后开始录制，供“错误回放”使用
+startRecording();
+
 window.addEventListener('error', (event) => {
     const errorStack = ErrorStackParser.parse(event.error as Error)
     // console.log('stack',errorStack);
@@ -11,7 +16,8 @@ window.addEventListener('error', (event) => {
         stackFormat: errorStack,
         message: event.error.message,
         name: event.error.name,
-        stack:event.error.stack
+        stack:event.error.stack,
+        rrwebEvents: getReplayEvents(),
     }
     useStore.getState().updateErrorStack(ErrorReact);
 
