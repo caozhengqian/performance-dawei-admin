@@ -3,8 +3,8 @@
 2. sourceMap工具包`npm i source-map-js`
 3. /utils/source.ts使用sourcemap包处理报错对应的文件
 ## 故意制造错误
-1. menu/index.tsx中增加三个按钮
-
+1. menu/index.tsx和user/index中增加三个报错按钮
+2. source/index.tsx，使用main.tsx的报错传递到这里进行展示。
 ## 打包体积对比：
 1. 10-本地数据库indexdb
    dist/registerSW.js                         0.13 kB
