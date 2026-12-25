@@ -151,6 +151,15 @@ export default function UserList() {
             },
         },
     ];
+        const handleTypeError = () => {
+        throw new TypeError('用户列表的"类型不支持的操作" TypeError');
+    };
+    const handleReferenceError = () => {
+        throw new ReferenceError('用户列表的"访问未声明变量" ReferenceError');
+    };
+    const handleSyntaxError = () => {
+        throw new SyntaxError('用户列表的"语法错误" SyntaxError');
+    };
     return (
         <div>
             <SearchForm
@@ -173,6 +182,15 @@ export default function UserList() {
                         <Select.Option value={2}>离职</Select.Option>
                         <Select.Option value={3}>试用期</Select.Option>
                     </Select>
+                                       <Button danger className="ml-2.5" onClick={handleTypeError}>
+                                            TypeError
+                                        </Button>
+                                        <Button danger className="ml-2.5" onClick={handleReferenceError}>
+                                            ReferenceError
+                                        </Button>
+                                        <Button danger className="ml-2.5" onClick={handleSyntaxError}>
+                                            SyntaxError
+                                        </Button>
                 </Form.Item>
             </SearchForm>
             <div className="bg-[var(--dark-bg-color)] rounded-[5px] text-black">

@@ -133,13 +133,13 @@ export default function Menu() {
         getMenuData();
     };
     const handleTypeError = () => {
-        throw new TypeError('手动触发的 TypeError');
+        throw new TypeError('菜单管理的"类型不支持的操作" TypeError');
     };
     const handleReferenceError = () => {
-        throw new ReferenceError('手动触发的 ReferenceError');
+        throw new ReferenceError('菜单管理的"访问未声明变量" ReferenceError');
     };
     const handleSyntaxError = () => {
-        throw new SyntaxError('手动触发的 SyntaxError');
+        throw new SyntaxError('菜单管理的"语法错误" SyntaxError');
     };
     const handleCreate = () => {
         menuRef.current?.openModal('create');

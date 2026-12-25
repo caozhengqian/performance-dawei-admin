@@ -6,7 +6,7 @@ import ErrorStackParser  from "error-stack-parser"
 import { useStore } from './store';
 window.addEventListener('error', (event) => {
     const errorStack = ErrorStackParser.parse(event.error as Error)
-    console.log('stack',errorStack);
+    // console.log('stack',errorStack);
         const ErrorReact={
         stackFormat: errorStack,
         message: event.error.message,
