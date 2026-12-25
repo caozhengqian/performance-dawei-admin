@@ -19,5 +19,6 @@ const findCodeBySourceMap = async(stackFrame:any)=>{
     })
     const code = consumer.sourceContentFor(originalPosition.source)
     console.log('还原后的tsx文件',code);
+    return code+"";
 }
 export {findCodeBySourceMap}

@@ -1,21 +1,29 @@
 import { create } from 'zustand';
 import { IUser } from '../types/api';
 import type { StackFrame } from 'error-stack-parser';
+
+export interface ErrorStack {
+    stackFormat: StackFrame[];
+    message: string;
+    name: string;
+    stack: string;
+}
+
 export const useStore = create<{
     collapsed: boolean;
     userInfo: IUser;
     currentMenu: string;
     isDark: boolean;
-    errorStack: StackFrame[];
+    errorStack: ErrorStack | null;
     updateTheme: (isDark: boolean) => void;
     updateCollapsed: () => void;
     updateUserInfo: (userInfo: IUser) => void;
     setCurrentMenu: (menu: string) => void;
-    updateErrorStack: (errorStack: StackFrame[]) => void;
+    updateErrorStack: (errorStack: ErrorStack) => void;
 }>((set) => ({
     collapsed: false,
     isDark: false,
-    errorStack: [],
+    errorStack: null,
     userInfo: {
         _id: '',
         userId: 0,
