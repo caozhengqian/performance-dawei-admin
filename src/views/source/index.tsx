@@ -19,17 +19,17 @@ function ReplayPlayer({ events }: { events: eventWithTime[] }) {
     const ref = useRef<HTMLDivElement>(null);
     useEffect(() => {
         if (!ref.current) return;
-        console.log('[rrweb] ReplayPlayer mount', {
-            eventsLen: events.length,
-            firstTs: events[0]?.timestamp,
-            lastTs: events[events.length - 1]?.timestamp,
-            duration: events.length
-                ? events[events.length - 1].timestamp - events[0].timestamp
-                : 0,
-        });
+        // console.log('[rrweb] ReplayPlayer mount', {
+        //     eventsLen: events.length,
+        //     firstTs: events[0]?.timestamp,
+        //     lastTs: events[events.length - 1]?.timestamp,
+        //     duration: events.length
+        //         ? events[events.length - 1].timestamp - events[0].timestamp
+        //         : 0,
+        // });
         new rrwebPlayer({
             target: ref.current,
-            props: { events, width: 800, height: 450 },
+            props: { events, width: 800, height: 450, autoPlay: false },
         });
     }, [events]);
     return <div ref={ref} />;

@@ -3,7 +3,7 @@ import { EventType } from '@rrweb/types';
 import type { eventWithTime } from '@rrweb/types';
 
 // 回放只保留错误发生前最近 KEEP_SECONDS 秒
-const KEEP_SECONDS = 5;
+const KEEP_SECONDS = 8;
 // 全量快照检查点间隔，作为截取「错误前 10 秒」窗口的起点
 const CHECKPOINT_MS = 3000;
 
@@ -21,17 +21,17 @@ export const startRecording = () => {
                 events.push(event);
                 // 每隔一段时间打印一次录制状态，便于排查「0 秒」问题
                 if (emitCount === 1 || emitCount % 100 === 0) {
-                    console.log('[rrweb] emit', {
-                        count: emitCount,
-                        type: event.type,
-                        timestamp: event.timestamp,
-                    });
+                    // console.log('[rrweb] emit', {
+                    //     count: emitCount,
+                    //     type: event.type,
+                    //     timestamp: event.timestamp,
+                    // });
                 }
             },
         });
-        console.log('[rrweb] startRecording done');
+        // console.log('[rrweb] startRecording done');
     } catch (e) {
-        console.error('[rrweb] startRecording failed', e);
+        // console.error('[rrweb] startRecording failed', e);
     }
 };
 
@@ -50,16 +50,7 @@ export const getReplayEvents = (): eventWithTime[] => {
     }
 
     const snapshot = events.slice(startIndex);
-    const firstTs = snapshot[0]?.timestamp;
-    const lastTs = snapshot[snapshot.length - 1]?.timestamp;
-    console.log('[rrweb] getReplayEvents', {
-        totalEvents: events.length,
-        emitCount,
-        startIndex,
-        snapshotLen: snapshot.length,
-        duration: lastTs != null && firstTs != null ? lastTs - firstTs : 0,
-        types: snapshot.map((e) => e.type),
-    });
+
 
     events = [];
     record.takeFullSnapshot();
