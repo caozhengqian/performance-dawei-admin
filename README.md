@@ -5,6 +5,7 @@
 4. /utils/source.ts使用sourcemap包处理报错对应的文件
 ## 故意制造错误
 1. menu/index.tsx中增加三个按钮
+2. 查看“错误回溯”菜单
 
 ## 打包体积对比：
 1. 10-本地数据库indexdb
