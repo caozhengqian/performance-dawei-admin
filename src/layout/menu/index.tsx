@@ -5,8 +5,9 @@ import {
     SolutionOutlined,
     MailOutlined,
     UsergroupDeleteOutlined,
-    SafetyCertificateFilled,
+    WarningTwoTone,
     HomeOutlined,
+    FundTwoTone
 } from '@ant-design/icons';
 import type { MenuProps } from 'antd';
 import { useStore } from '../../store';
@@ -26,7 +27,8 @@ const items: MenuItem[] = [
             { key: '/menuList', label: '菜单管理', icon: <MailOutlined /> },
             { key: '/roleList', label: '角色管理', icon: <SolutionOutlined /> },
             { key: '/deptList', label: '部门管理', icon: <LaptopOutlined /> },
-            { key: '/source', label: '错误回溯', icon: <SafetyCertificateFilled /> },
+            { key: '/source', label: '错误回溯', icon: <WarningTwoTone  twoToneColor="#eb2f96" /> },
+            { key: '/monitor', label: '实时监控', icon: <FundTwoTone /> },
         ],
     },
 ];
