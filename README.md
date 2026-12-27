@@ -1,4 +1,5 @@
 ## 15-性能监控
+1. 安装`npm install web-vitals`测量FCP\LCP\CLS\INP
 1. package.json增加压测文件
    1. "testAliyun":"wrk -t4 -c10000 -d10s http://106.15.154.143/",
    2. "testPreview":"wrk -t4 -c10000 -d10s http://127.0.0.1:4173/",

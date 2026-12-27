@@ -16,7 +16,9 @@ export function initVitals() {
     };
 
     onFCP(report);
-    onLCP(report);
+    // LCP 默认只在页面 finalize（首次点击/keydown 或页面隐藏）时才上报，
+    // 开启 reportAllChanges 让它在首个 largest-contentful-paint 到达时就立即上报
+    onLCP(report, { reportAllChanges: true });
     // CLS 默认只在页面隐藏时才上报（无布局偏移时一直为 0 不触发），
     // 开启 reportAllChanges 让它在 FCP 后就立刻上报初始值，并随偏移实时更新
     onCLS(report, { reportAllChanges: true });

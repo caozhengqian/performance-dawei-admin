@@ -1,4 +1,5 @@
 import { Card, Tag, Tooltip } from 'antd';
+import type { ReactNode } from 'react';
 import { useStore, type VitalMetric } from '../../store';
 
 // 指标元信息：key 对应 web-vitals 的 name
@@ -7,6 +8,7 @@ const METRICS: {
     label: string;
     unit: string;
     desc: string;
+    placeholder?: string;
 }[] = [
     {
         key: 'FCP',
@@ -25,6 +27,7 @@ const METRICS: {
         label: 'INP',
         unit: 'ms',
         desc: '交互到下次绘制：页面响应交互的延迟，随交互不断更新。',
+        placeholder: '等待交互',
     },
     {
         key: 'CLS',
@@ -33,6 +36,17 @@ const METRICS: {
         desc: '累计布局偏移：衡量页面视觉稳定性，越小越好。',
     },
 ];
+
+// wrk 压测结果（testAliyun，10 次平均，原始结果见 res.md）
+const BENCHMARK = {
+    qps: { value: '72.34', unit: 'req/s' },
+    throughput: { value: '195.04', unit: 'KB/s' },
+    spec: [
+        { label: 'CPU', value: '2核2G' },
+        { label: '宽带', value: '3M' },
+        { label: '磁盘', value: '40GB' },
+    ],
+};
 
 // 评级展示：good / needs-improvement / poor
 const RATING: Record<VitalMetric['rating'], { text: string; color: string }> = {
@@ -55,33 +69,80 @@ export default function Monitor() {
                 <h2 className="text-lg font-semibold">性能监控</h2>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                {METRICS.map((m) => (
-                    <MetricCard key={m.key} meta={m} metric={vitals[m.key]} />
-                ))}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+                {METRICS.map((m) => {
+                    const metric = vitals[m.key];
+                    const rating = metric ? RATING[metric.rating] : null;
+                    return (
+                        <StatCard
+                            key={m.key}
+                            label={m.label}
+                            desc={m.desc}
+                            tag={rating && <Tag color={rating.color}>{rating.text}</Tag>}
+                            value={
+                                metric ? (
+                                    <>
+                                        {formatValue(metric)}
+                                        <span className="ml-1 text-base font-normal text-gray-400">{m.unit}</span>
+                                    </>
+                                ) : (
+                                    <span className="text-gray-300">{m.placeholder ?? '—'}</span>
+                                )
+                            }
+                        />
+                    );
+                })}
+                <BenchCard />
             </div>
         </div>
     );
 }
 
-function MetricCard({ meta, metric }: { meta: (typeof METRICS)[number]; metric?: VitalMetric }) {
-    const rating = metric ? RATING[metric.rating] : null;
+function StatCard({ label, desc, tag, value }: { label: string; desc: string; tag?: ReactNode; value: ReactNode }) {
     return (
-        <Tooltip title={meta.desc} placement="bottom">
+        <Tooltip title={desc} placement="bottom">
             <Card className="h-full">
                 <div className="flex items-center justify-between">
-                    <span className="text-lg font-semibold">{meta.label}</span>
-                    {rating && <Tag color={rating.color}>{rating.text}</Tag>}
+                    <span className="text-lg font-semibold">{label}</span>
+                    {tag}
                 </div>
-                <div className="mt-2 text-3xl font-semibold tabular-nums">
-                    {metric ? (
-                        <>
-                            {formatValue(metric)}
-                            <span className="ml-1 text-base font-normal text-gray-400">{meta.unit}</span>
-                        </>
-                    ) : (
-                        <span className="text-gray-300">—</span>
-                    )}
+                <div className="mt-2 text-3xl font-semibold tabular-nums">{value}</div>
+            </Card>
+        </Tooltip>
+    );
+}
+
+function BenchCard() {
+    return (
+        <Tooltip title="wrk 压测结果（10 次平均）" placement="bottom">
+            <Card className="h-full">
+                <div className="flex items-center justify-between">
+                    <span className="text-lg font-semibold">压测结果</span>
+                    <Tag color="blue">平均</Tag>
+                </div>
+                <div className="mt-2 space-y-2">
+                    <div className="flex items-baseline justify-between gap-2">
+                        <span className="text-sm text-gray-400">QPS</span>
+                        <span className="text-xl font-semibold tabular-nums">
+                            {BENCHMARK.qps.value}
+                            <span className="ml-1 text-sm font-normal text-gray-400">{BENCHMARK.qps.unit}</span>
+                        </span>
+                    </div>
+                    <div className="flex items-baseline justify-between gap-2">
+                        <span className="text-sm text-gray-400">吞吐量</span>
+                        <span className="text-xl font-semibold tabular-nums">
+                            {BENCHMARK.throughput.value}
+                            <span className="ml-1 text-sm font-normal text-gray-400">{BENCHMARK.throughput.unit}</span>
+                        </span>
+                    </div>
+                </div>
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-gray-200 pt-2 text-xs">
+                    {BENCHMARK.spec.map((s) => (
+                        <span key={s.label} className="flex items-center gap-1.5">
+                            <span className="text-gray-400">{s.label}</span>
+                            <span className="font-medium">{s.value}</span>
+                        </span>
+                    ))}
                 </div>
             </Card>
         </Tooltip>
