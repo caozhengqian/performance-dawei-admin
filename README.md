@@ -1,11 +1,17 @@
-## 15-
-1. 类型包`npm i @rrweb/types`
-2. rrweb包`npm i rrweb`
-3. 播放包`npm i rrweb-player`
-4. /utils/source.ts使用sourcemap包处理报错对应的文件
-## 故意制造错误
-1. menu/index.tsx中增加三个按钮
-2. 查看“错误回溯”菜单
+## 15-性能监控
+1. package.json增加压测文件
+   1. "testAliyun":"wrk -t4 -c10000 -d10s http://106.15.154.143/",
+   2. "testPreview":"wrk -t4 -c10000 -d10s http://127.0.0.1:4173/",
+   3. "testNginx":"wrk -t4 -c10000 -d10s https://127.0.0.1/"
+2. nginx放开
+   ```txt  
+     include /etc/nginx/modules-enabled/*.conf;
+     worker_rlimit_nofile 65535;#Nginx worker 进程可打开的最大文件描述符数量，
+     events {
+	   worker_connections 20000;#每个 worker 进程允许同时打开的最大连接数
+	   multi_accept on ;#让worker尽可能一次接受所有新到达的连接，而不是一次只 accept 一个
+     }
+   ```
 
 ## 打包体积对比：
 1. 10-本地数据库indexdb
