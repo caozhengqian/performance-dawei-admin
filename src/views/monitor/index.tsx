@@ -1,6 +1,7 @@
-import { Card, Tag, Tooltip, Empty } from 'antd';
+import { Card, Tag, Tooltip, Empty, Table } from 'antd';
+import type { TableProps } from 'antd';
 import type { ReactNode } from 'react';
-import { useStore, type VitalMetric, type BehaviorEvent } from '../../store';
+import { useStore, type VitalMetric, type BehaviorEvent, type ResourceRecord } from '../../store';
 
 // 指标元信息：key 对应 web-vitals 的 name
 const METRICS: {
@@ -66,6 +67,22 @@ function formatTime(timestamp: number) {
     return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 }
 
+// 资源 URL 只保留 pathname，便于展示
+function shortName(name: string) {
+    try {
+        return new URL(name).pathname;
+    } catch {
+        return name;
+    }
+}
+
+function formatSize(bytes: number) {
+    if (!bytes) return '0 B';
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / 1024 / 1024).toFixed(2)} MB`;
+}
+
 // 一次「访问」：一次路由跳转及其后发生的按钮点击
 interface Visit {
     key: number;
@@ -94,9 +111,49 @@ function buildVisits(behaviors: BehaviorEvent[]): Visit[] {
     return visits.reverse(); // 最近的时间排最上面
 }
 
+// 静态文件资源（script/link/img/css/font 等），区别于接口请求（fetch/xmlhttprequest）
+function isFileResource(r: ResourceRecord) {
+    return !['fetch', 'xmlhttprequest', 'beacon', 'navigation', 'iframe'].includes(r.initiatorType);
+}
+
+const resourceColumns: TableProps<ResourceRecord>['columns'] = [
+    {
+        title: '路由',
+        dataIndex: 'route',
+        key: 'route',
+        width: 120,
+        render: (r: string) => <span className="font-mono text-xs">{r}</span>,
+    },
+    {
+        title: '资源',
+        dataIndex: 'name',
+        key: 'name',
+        render: (n: string) => (
+            <span className="font-mono text-xs" title={n}>
+                {shortName(n)}
+            </span>
+        ),
+    },
+    {
+        title: '传输时间',
+        dataIndex: 'duration',
+        key: 'duration',
+        width: 100,
+        render: (t: number) => `${t} ms`,
+    },
+    {
+        title: '大小',
+        dataIndex: 'size',
+        key: 'size',
+        width: 100,
+        render: (s: number) => (s > 0 ? formatSize(s) : '—'),
+    },
+];
+
 export default function Monitor() {
     const vitals = useStore((state) => state.vitals);
     const behaviors = useStore((state) => state.behaviors);
+    const resources = useStore((state) => state.resources);
 
     return (
         <div className="space-y-5">
@@ -156,6 +213,17 @@ export default function Monitor() {
                         ))}
                     </div>
                 )}
+            </Card>
+
+            <Card title="资源加载">
+                <Table
+                    size="small"
+                    rowKey="id"
+                    columns={resourceColumns}
+                    dataSource={[...resources].reverse()}
+                    pagination={{ pageSize: 10, hideOnSinglePage: true }}
+                    rowClassName={(record) => (isFileResource(record) ? 'bg-yellow-50' : '')}
+                />
             </Card>
         </div>
     );

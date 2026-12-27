@@ -1,5 +1,19 @@
-## 16-用户行为
-1. 监听路由和click事件来手机用户行为
+## 17-资源加载明细
+```ts
+    const observer = new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+            const e = entry as PerformanceResourceTiming;
+            // 跳过 data:/blob: 等非网络资源，减少噪音
+            if (e.name.startsWith('data:') || e.name.startsWith('blob:')) continue;
+            useStore.getState().recordResource(currentRoute(), {
+                name: e.name,
+                initiatorType: e.initiatorType,
+                duration: getDuration(e),
+                size: getSize(e),
+            });
+        }
+    });
+```
 
 ## 打包体积对比：
 1. 10-本地数据库indexdb
