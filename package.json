@@ -9,7 +9,10 @@
     "qa": "vite build --mode qa",
     "lint": "eslint .",
     "preview": "vite preview",
-    "nginx": "rm -rf /var/www/html && cp -r /home/caozhengqian/workspace/performance-dawei-admin/dist /var/www/html"
+    "nginx": "rm -rf /var/www/html && cp -r /home/caozhengqian/workspace/performance-dawei-admin/dist /var/www/html",
+    "testAliyun":"wrk -t4 -c10000 -d10s http://106.15.154.143/",
+    "testPreview":"wrk -t4 -c10000 -d10s http://127.0.0.1:4173/",
+    "testNginx":"wrk -t4 -c10000 -d10s https://127.0.0.1/"
   },
   "dependencies": {
     "@ant-design/icons": "^5.5.2",
