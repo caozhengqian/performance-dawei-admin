@@ -5,6 +5,10 @@ import App from './App';
 import ErrorStackParser  from "error-stack-parser"
 import { useStore } from './store';
 import { startRecording, getReplayEvents } from './utils/record';
+import { initVitals } from './utils/vitals';
+
+// 尽早注册 Web Vitals 采集，保证 FCP / LCP 等指标测量准确
+initVitals();
 
 // 页面加载后开始录制，供“错误回放”使用
 startRecording();

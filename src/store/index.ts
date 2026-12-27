@@ -11,21 +11,35 @@ export interface ErrorStack {
     rrwebEvents: eventWithTime[];
 }
 
+// Web Vitals 指标（FCP / LCP / INP / CLS）
+export interface VitalMetric {
+    name: 'FCP' | 'LCP' | 'INP' | 'CLS';
+    value: number;
+    rating: 'good' | 'needs-improvement' | 'poor';
+    id: string;
+    navigationType?: string;
+}
+
+export type Vitals = Partial<Record<VitalMetric['name'], VitalMetric>>;
+
 export const useStore = create<{
     collapsed: boolean;
     userInfo: IUser;
     currentMenu: string;
     isDark: boolean;
     errorStack: ErrorStack | null;
+    vitals: Vitals;
     updateTheme: (isDark: boolean) => void;
     updateCollapsed: () => void;
     updateUserInfo: (userInfo: IUser) => void;
     setCurrentMenu: (menu: string) => void;
     updateErrorStack: (errorStack: ErrorStack) => void;
+    updateVital: (metric: VitalMetric) => void;
 }>((set) => ({
     collapsed: false,
     isDark: false,
     errorStack: null,
+    vitals: {},
     userInfo: {
         _id: '',
         userId: 0,
@@ -47,4 +61,6 @@ export const useStore = create<{
     updateUserInfo: (userInfo: IUser) => set({ userInfo }),
     updateCollapsed: () => set((state) => ({ collapsed: !state.collapsed })),
     updateErrorStack: (errorStack) => set({ errorStack }),
+    updateVital: (metric) =>
+        set((state) => ({ vitals: { ...state.vitals, [metric.name]: metric } })),
 }));
