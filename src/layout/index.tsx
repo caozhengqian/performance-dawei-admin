@@ -5,6 +5,7 @@ import api from '../api/index';
 import NavHeader from './header';
 import Footer from './footer';
 import SiberMenu from './menu';
+import RouteTracker from '../components/RouteTracker';
 import { useStore } from '../store';
 import { useEffect } from 'react';
 export default function LayoutCon() {
@@ -24,6 +25,7 @@ export default function LayoutCon() {
             </Sider>
             <Layout>
                 <NavHeader />
+                <RouteTracker />
                 <div className="bg-[var(--dark-home-bg-color)] p-5 overflow-auto h-[calc(100vh-90px)]">
                     <div className="min-h-[calc(100vh-200px)]">
                         <Outlet />

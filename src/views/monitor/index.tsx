@@ -1,6 +1,6 @@
-import { Card, Tag, Tooltip } from 'antd';
+import { Card, Tag, Tooltip, Empty } from 'antd';
 import type { ReactNode } from 'react';
-import { useStore, type VitalMetric } from '../../store';
+import { useStore, type VitalMetric, type BehaviorEvent } from '../../store';
 
 // 指标元信息：key 对应 web-vitals 的 name
 const METRICS: {
@@ -60,8 +60,43 @@ function formatValue(metric: VitalMetric) {
     return `${Math.round(metric.value)}`;
 }
 
+function formatTime(timestamp: number) {
+    const d = new Date(timestamp);
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+}
+
+// 一次「访问」：一次路由跳转及其后发生的按钮点击
+interface Visit {
+    key: number;
+    route: string;
+    time: number;
+    implicit: boolean;
+    clicks: BehaviorEvent[];
+}
+
+// 按时间顺序构建访问时间线：每次路由跳转单独成段，不与同路由的历史合并
+function buildVisits(behaviors: BehaviorEvent[]): Visit[] {
+    const visits: Visit[] = [];
+    let current: Visit | null = null;
+    for (const b of behaviors) {
+        if (b.type === 'route') {
+            current = { key: b.id, route: b.route, time: b.timestamp, implicit: false, clicks: [] };
+            visits.push(current);
+        } else if (current) {
+            current.clicks.push(b);
+        } else {
+            // 首次跳转之前就发生的点击（初始页面）
+            current = { key: b.id, route: b.route, time: b.timestamp, implicit: true, clicks: [b] };
+            visits.push(current);
+        }
+    }
+    return visits.reverse(); // 最近的时间排最上面
+}
+
 export default function Monitor() {
     const vitals = useStore((state) => state.vitals);
+    const behaviors = useStore((state) => state.behaviors);
 
     return (
         <div className="space-y-5">
@@ -94,6 +129,34 @@ export default function Monitor() {
                 })}
                 <BenchCard />
             </div>
+
+            <Card title="用户行为">
+                {behaviors.length === 0 ? (
+                    <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="暂无行为记录" />
+                ) : (
+                    <div className="space-y-4">
+                        {buildVisits(behaviors).map((v) => (
+                            <div key={v.key}>
+                                <div className="mb-2 flex items-center gap-2">
+                                    {!v.implicit && <Tag color="blue">路由跳转</Tag>}
+                                    <span className="font-mono text-sm font-semibold text-[#1677ff]">{v.route}</span>
+                                    <span className="text-xs text-gray-400">{formatTime(v.time)}</span>
+                                </div>
+                                {v.clicks.length > 0 && (
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        {v.clicks.map((c) => (
+                                            <Tag key={c.id} color="green" style={{ marginInlineEnd: 0 }}>
+                                                {c.label}
+                                                <span className="ml-1 text-xs opacity-70">{formatTime(c.timestamp)}</span>
+                                            </Tag>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        ))}
+                    </div>
+                )}
+            </Card>
         </div>
     );
 }

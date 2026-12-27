@@ -1,18 +1,5 @@
-## 15-性能监控
-1. 安装`npm install web-vitals`测量FCP\LCP\CLS\INP
-1. package.json增加压测文件
-   1. "testAliyun":"wrk -t4 -c10000 -d10s http://106.15.154.143/",
-   2. "testPreview":"wrk -t4 -c10000 -d10s http://127.0.0.1:4173/",
-   3. "testNginx":"wrk -t4 -c10000 -d10s https://127.0.0.1/"
-2. nginx放开
-   ```txt  
-     include /etc/nginx/modules-enabled/*.conf;
-     worker_rlimit_nofile 65535;#Nginx worker 进程可打开的最大文件描述符数量，
-     events {
-	   worker_connections 20000;#每个 worker 进程允许同时打开的最大连接数
-	   multi_accept on ;#让worker尽可能一次接受所有新到达的连接，而不是一次只 accept 一个
-     }
-   ```
+## 16-用户行为
+1. 监听路由和click事件来手机用户行为
 
 ## 打包体积对比：
 1. 10-本地数据库indexdb
