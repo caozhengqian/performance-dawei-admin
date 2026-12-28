@@ -45,6 +45,7 @@ const BENCHMARK = {
         { label: 'CPU', value: '2核2G' },
         { label: '宽带', value: '3M' },
         { label: '磁盘', value: '40GB' },
+        { label: '压测', value: '4线程10秒请求1万次' },
     ],
 };
 
