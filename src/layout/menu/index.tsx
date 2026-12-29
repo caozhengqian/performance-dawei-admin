@@ -7,7 +7,9 @@ import {
     UsergroupDeleteOutlined,
     WarningTwoTone,
     HomeOutlined,
-    FundTwoTone
+    FundTwoTone,
+    Html5TwoTone,
+    RadarChartOutlined
 } from '@ant-design/icons';
 import type { MenuProps } from 'antd';
 import { useStore } from '../../store';
@@ -29,6 +31,8 @@ const items: MenuItem[] = [
             { key: '/deptList', label: '部门管理', icon: <LaptopOutlined /> },
             { key: '/source', label: '错误回溯', icon: <WarningTwoTone  twoToneColor="#eb2f96" /> },
             { key: '/monitor', label: '实时监控', icon: <FundTwoTone /> },
+            { key: '/trapAI', label: '陷阱捕捉AI', icon: <RadarChartOutlined />  },
+            { key: '/captureAI', label: '防御AI攻击', icon: <Html5TwoTone /> },
         ],
     },
 ];

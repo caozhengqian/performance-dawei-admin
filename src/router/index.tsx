@@ -41,6 +41,14 @@ const router = createHashRouter([
                 path: '/monitor',
                 element: lazyLoad(lazy(() => import('../views/monitor'))),
             },
+            {
+                path: '/trapAI',
+                element: lazyLoad(lazy(() => import('../views/trapAI'))),
+            },
+            {
+                path: '/captureAI',
+                element: lazyLoad(lazy(() => import('../views/captureAI'))),
+            },
         ],
     },
     { path: '/', element: <Navigate to="/welcome" /> },
