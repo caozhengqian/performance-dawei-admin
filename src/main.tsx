@@ -6,7 +6,7 @@ import ErrorStackParser  from "error-stack-parser"
 import { useStore } from './store';
 import { startRecording, getReplayEvents } from './utils/record';
 import { initVitals } from './utils/vitals';
-import { initClickTracking } from './utils/behavior';
+import { initClickTracking, initFlowGuard } from './utils/behavior';
 import { initResourceTracking } from './utils/resources';
 
 // 尽早注册 Web Vitals 采集，保证 FCP / LCP 等指标测量准确
@@ -14,6 +14,9 @@ initVitals();
 
 // 全局监听 antd Button 点击，记录用户行为
 initClickTracking();
+
+// 流程守卫：全局判断是否按顺序点击流程按钮，防御 AI 直接“提交流程”
+initFlowGuard();
 
 // 持续监听资源加载，记录 name / TTFB / size
 initResourceTracking();
