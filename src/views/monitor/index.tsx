@@ -274,11 +274,11 @@ function VitalsCard() {
 
 function BenchCard() {
     return (
-        <Tooltip title="wrk 压测结果（10 次平均，原始结果见 wrk结果.md）" placement="bottom">
+        <Tooltip title="wrk 压测结果（原始结果见 wrk结果.md）" placement="bottom">
             <Card className="h-full lg:col-span-2">
-                <div className="flex items-center justify-between">
+                <div>
                     <span className="text-lg font-semibold">压测结果</span>
-                    <Tag color="blue">10 次平均</Tag>
+                    <div className="mt-1 font-medium">4 线程 · 1 万连接 · 10 秒，共测 10 次取平均</div>
                 </div>
 
                 <div className="mt-4">
