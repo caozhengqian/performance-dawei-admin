@@ -8,7 +8,7 @@ const Footer: React.FC = () => {
                     target="_blank"
                     rel="noreferrer"
                 >
-                    React19+TS开发通用后台（新课）
+                    
                 </a>
                 <span className="mx-2.5">|</span>
                 <a
@@ -17,10 +17,10 @@ const Footer: React.FC = () => {
                     target="_blank"
                     rel="noreferrer"
                 >
-                    Vue3+TS开发通用后台（新课）全栈后台
+                    全栈后台
                 </a>
             </div>
-            <div>Copyright 大伟聊前端©2025 企业级互联网大厂React18通用后台课程 All Rights Reserved.</div>
+            <div>Copyright 企业级</div>
         </footer>
     );
 };

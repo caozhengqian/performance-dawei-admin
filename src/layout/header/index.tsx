@@ -42,7 +42,7 @@ export default function NavHeader() {
             </div>
             <div>
                 <Dropdown menu={{ items, onClick }} trigger={['click']}>
-                    <span className="cursor-pointer text-[var(--dark-color)]">大伟聊前端</span>
+                    <span className="cursor-pointer text-[var(--dark-color)]">张三</span>
                 </Dropdown>
             </div>
         </div>

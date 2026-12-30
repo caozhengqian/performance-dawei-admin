@@ -48,8 +48,8 @@ export default defineConfig(({ mode }: ConfigEnv) => {
                     ],
                 },
                 workbox: {
-                    // 只预缓存 antd chunk，其它包（react / vendor / echarts / index 等）不缓存
-                    globPatterns: ['js/antd-*.js'],
+                    // 预缓存 antd chunk 和 index.html；其它包（react / vendor / echarts 等）不缓存
+                    globPatterns: ['index.html', 'js/antd-*.js'],
                 },
             }),
             staticFilehashPlugin(),
