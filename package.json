@@ -11,6 +11,7 @@
     "preview": "vite preview",
     "nginx": "rm -rf /var/www/html && cp -r /home/caozhengqian/workspace/performance-dawei-admin/dist /var/www/html",
     "testAliyun": "wrk -t4 -c10000 -d10s http://106.15.154.143/",
+    "testWeb": "wrk -t4 -c10000 -d10s https://www.react19.bond/",
     "testPreview": "wrk -t4 -c10000 -d10s http://127.0.0.1:4173/",
     "testNginx": "wrk -t4 -c10000 -d10s https://127.0.0.1/"
   },
